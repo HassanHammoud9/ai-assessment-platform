@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  ADMIN
+  MEMBER
+  VIEWER
+}
+
+enum InventoryStatus {
+  IN_STOCK
+  LOW_STOCK
+  ORDERED
+  DISCONTINUED
+}
+
+enum EventResponseStatus {
+  UPCOMING
+  ATTENDING
+  MAYBE
+  DECLINED
+}
+
+model User {
+  id             String          @id @default(cuid())
+  email          String          @unique
+  passwordHash   String
+  name           String
+  role           Role            @default(MEMBER)
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+  inventoryItems InventoryItem[] @relation("InventoryCreator")
+  events         Event[]         @relation("EventCreator")
+  responses      EventResponse[]
+}
+
+model InventoryItem {
+  id          String          @id @default(cuid())
+  name        String
+  quantity    Int
+  category    String
+  status      InventoryStatus @default(IN_STOCK)
+  description String?
+  createdById String
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  createdBy   User            @relation("InventoryCreator", fields: [createdById], references: [id], onDelete: Cascade)
+
+  @@index([name, category, status])
+}
+
+model Event {
+  id          String          @id @default(cuid())
+  title       String
+  description String?
+  location    String?
+  startsAt    DateTime
+  endsAt      DateTime?
+  createdById String
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+  createdBy   User            @relation("EventCreator", fields: [createdById], references: [id], onDelete: Cascade)
+  responses   EventResponse[]
+  invitations Invitation[]
+
+  @@index([title, startsAt])
+}
+
+model EventResponse {
+  id        String              @id @default(cuid())
+  eventId   String
+  userId    String
+  status    EventResponseStatus
+  updatedAt DateTime            @updatedAt
+  event     Event               @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  user      User                @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([eventId, userId])
+}
+
+model Invitation {
+  id          String   @id @default(cuid())
+  eventId      String
+  email        String
+  tokenHash    String   @unique
+  expiresAt    DateTime
+  acceptedAt   DateTime?
+  invitedById  String
+  createdAt    DateTime @default(now())
+  event        Event    @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId, email])
+}

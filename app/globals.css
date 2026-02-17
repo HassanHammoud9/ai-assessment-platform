@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: linear-gradient(160deg, #f7f7f8 0%, #eef5ff 100%);
+  color: #17212b;
+}
+
+.container {
+  width: min(100%, 980px);
+  margin: 0 auto;
+  padding: 0 1rem;
+}
+
+.topbar {
+  border-bottom: 1px solid #dce6f2;
+  background: #ffffffdb;
+  backdrop-filter: blur(8px);
+}
+
+.topbar .container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+nav a {
+  color: #0f4c81;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.stack {
+  display: grid;
+  gap: 1rem;
+  padding: 1.5rem 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #dde7f2;
+  border-radius: 14px;
+  padding: 1rem;
+}
+
+.form {
+  display: grid;
+  gap: 0.8rem;
+}
+
+label {
+  display: grid;
+  gap: 0.3rem;
+}
+
+input,
+select,
+button {
+  border: 1px solid #c5d2e0;
+  border-radius: 8px;
+  padding: 0.6rem;
+  font: inherit;
+}
+
+button {
+  background: #0f4c81;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+}
+
+ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
