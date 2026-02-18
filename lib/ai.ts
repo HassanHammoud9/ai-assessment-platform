@@ -25,6 +25,18 @@ const callModel = async (input: SuggestInput): Promise<SuggestOutput> => {
     return fallback(input);
   }
 
+  const model = process.env.OPENAI_MODEL ?? "gpt-4o";
+
+  const systemPrompt = `You are an expert operations assistant for inventory and event planning. Respond only with valid JSON.
+
+Rules:
+- Output exactly a JSON object with two keys: "suggestion" (string) and "tags" (string array).
+- "suggestion": concise, professional copy ready for the product (titles, descriptions, categories, or status recommendations). No preamble or markdown.
+- "tags": 2–5 lowercase tags for filtering (e.g. ["inventory", "reorder", "q1"]).
+- For inventory: suggest category, stock status (IN_STOCK, LOW_STOCK, ORDERED, DISCONTINUED), and clear item descriptions.
+- For events: suggest clear titles, location, and short descriptions with date/time context.
+- Be concise and business-appropriate.`;
+
   const response = await fetch("https://api.openai.com/v1/chat/completions", {
     method: "POST",
     headers: {
@@ -32,18 +44,11 @@ const callModel = async (input: SuggestInput): Promise<SuggestOutput> => {
       "Content-Type": "application/json",
     },
     body: JSON.stringify({
-      model: process.env.OPENAI_MODEL ?? "gpt-4.1-mini",
-      temperature: 0.2,
+      model,
+      temperature: 0.3,
       messages: [
-        {
-          role: "system",
-          content:
-            "Return strict JSON with keys: suggestion (string) and tags (string[]). Keep response short.",
-        },
-        {
-          role: "user",
-          content: JSON.stringify(input),
-        },
+        { role: "system", content: systemPrompt },
+        { role: "user", content: JSON.stringify(input) },
       ],
       response_format: { type: "json_object" },
     }),

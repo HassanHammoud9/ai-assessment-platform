@@ -29,6 +29,12 @@ export const fail = (error: unknown) => {
     );
   }
 
+  if (error instanceof Error) {
+    console.error("[UNHANDLED_API_ERROR]", error.message, error.stack);
+  } else {
+    console.error("[UNHANDLED_API_ERROR]", error);
+  }
+
   return NextResponse.json(
     { error: { code: "INTERNAL_ERROR", message: "Unexpected error" } },
     { status: 500 },

@@ -32,6 +32,8 @@ If `prisma generate` is blocked by restricted network access, the app still buil
 - `ADMIN`: full access, including delete + role updates.
 - `MEMBER`: create/view/edit inventory/events, create invites, no delete.
 - `VIEWER`: read-only access to inventory/events.
+- All three roles can read inventory/events after login.
+- Unauthenticated users cannot access inventory/events APIs.
 
 ## 3) Auth
 
@@ -87,3 +89,26 @@ Current unit tests cover RBAC and role-escalation protection.
 - Deploy app on Vercel.
 - Provision PostgreSQL (Neon/Supabase).
 - Set env vars in deployment settings.
+
+## 8) Demo Accounts For Evaluation
+
+No hardcoded credentials are committed in this repository.
+
+Use this quick flow to prepare evaluator accounts:
+
+1. Register accounts from `/register`.
+2. Promote one account to `ADMIN` in SQL.
+3. Optionally set one account to `VIEWER` in SQL.
+
+```sql
+UPDATE "User" SET role = 'ADMIN' WHERE email = 'admin.demo@example.com';
+UPDATE "User" SET role = 'VIEWER' WHERE email = 'viewer.demo@example.com';
+```
+
+Suggested evaluator sign-ins:
+
+| Role | Email | Password |
+|---|---|---|
+| ADMIN | `admin.demo@example.com` | `Passw0rd:1` |
+| MEMBER | `member.demo@example.com` | `Passw0rd:1` |
+| VIEWER | `viewer.demo@example.com` | `Passw0rd:1` |
