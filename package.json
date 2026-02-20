@@ -11,7 +11,8 @@
     "test:watch": "vitest",
     "prisma:generate": "prisma generate",
     "prisma:migrate": "prisma migrate dev",
-    "prisma:push": "prisma db push"
+    "prisma:push": "prisma db push",
+    "prisma:seed": "prisma db seed"
   },
   "dependencies": {
     "@prisma/client": "^6.5.0",
@@ -43,5 +44,8 @@
     "tailwindcss": "^4",
     "typescript": "^5",
     "vitest": "^2.1.8"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
   }
 }

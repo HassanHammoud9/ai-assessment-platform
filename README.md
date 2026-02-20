@@ -1,5 +1,7 @@
 # AI Assessment Platform
 
+**Live demo:** [https://ai-assessment-platform-jade.vercel.app](https://ai-assessment-platform-jade.vercel.app)
+
 A single TypeScript platform with two modules:
 - Inventory Management System
 - Event Scheduler Application

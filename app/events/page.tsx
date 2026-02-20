@@ -75,7 +75,8 @@ export default function EventsPage() {
 
   const onCreate = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
     const response = await fetch("/api/events", {
       method: "POST",
@@ -94,7 +95,7 @@ export default function EventsPage() {
       return;
     }
 
-    event.currentTarget.reset();
+    form.reset();
     toast.success("Event created.");
     await loadEvents();
   };

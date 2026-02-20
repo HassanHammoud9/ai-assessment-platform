@@ -75,7 +75,8 @@ export default function InventoryPage() {
 
   const onCreate = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const formData = new FormData(form);
 
     const response = await fetch("/api/inventory", {
       method: "POST",
@@ -95,7 +96,7 @@ export default function InventoryPage() {
       return;
     }
 
-    event.currentTarget.reset();
+    form.reset();
     toast.success("Inventory item created.");
     await loadItems();
   };
