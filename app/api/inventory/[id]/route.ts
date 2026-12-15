@@ -13,7 +13,7 @@ export async function GET(
   context: { params: Promise<{ id: string }> },
 ) {
   return withErrorHandler(async () => {
-    requireAuth(request);
+    await requireAuth(request);
     const { id } = await context.params;
     const item = await getInventoryItem(id);
     return ok(item);
@@ -25,7 +25,7 @@ export async function PATCH(
   context: { params: Promise<{ id: string }> },
 ) {
   return withErrorHandler(async () => {
-    const actor = requireAuth(request);
+    const actor = await requireAuth(request);
     requireRole(actor.role, ["ADMIN", "MEMBER"]);
 
     const { id } = await context.params;
@@ -40,7 +40,7 @@ export async function DELETE(
   context: { params: Promise<{ id: string }> },
 ) {
   return withErrorHandler(async () => {
-    const actor = requireAuth(request);
+    const actor = await requireAuth(request);
     requireRole(actor.role, ["ADMIN"]);
 
     const { id } = await context.params;

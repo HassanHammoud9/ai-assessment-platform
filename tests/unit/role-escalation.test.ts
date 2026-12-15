@@ -1,3 +1,4 @@
+import { describe, it, expect } from "vitest";
 import { ApiError } from "@/lib/errors";
 import { assertNoRoleField } from "@/lib/http";
 

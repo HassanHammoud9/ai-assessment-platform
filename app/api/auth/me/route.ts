@@ -5,7 +5,7 @@ import { getUserProfile } from "@/services/user.service";
 
 export async function GET(request: NextRequest) {
   return withErrorHandler(async () => {
-    const session = requireAuth(request);
+    const session = await requireAuth(request);
     const user = await getUserProfile(session.userId);
     return ok(user);
   });

@@ -9,7 +9,7 @@ export async function POST(
   context: { params: Promise<{ id: string }> },
 ) {
   return withErrorHandler(async () => {
-    const actor = requireAuth(request);
+    const actor = await requireAuth(request);
     requireRole(actor.role, ["ADMIN", "MEMBER"]);
 
     const input = respondEventSchema.parse(await request.json());

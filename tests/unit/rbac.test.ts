@@ -1,3 +1,4 @@
+import { describe, it, expect } from "vitest";
 import { canUseRole } from "@/lib/rbac";
 
 describe("rbac", () => {
