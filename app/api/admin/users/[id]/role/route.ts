@@ -9,7 +9,7 @@ export async function PATCH(
   context: { params: Promise<{ id: string }> },
 ) {
   return withErrorHandler(async () => {
-    const actor = requireAuth(request);
+    const actor = await requireAuth(request);
     requireRole(actor.role, ["ADMIN"]);
 
     const input = adminUpdateRoleSchema.parse(await request.json());

@@ -44,7 +44,7 @@ If `prisma generate` is blocked by restricted network access, the app still buil
 - Logout: `POST /api/auth/logout`
 - Current user: `GET /api/auth/me`
 
-Session is JWT stored in an `httpOnly` cookie.
+Session is JWT stored in an `httpOnly` cookie. The token only proves identity: the user's role is re-read from the database on every API request, so role changes and deleted accounts take effect immediately (no waiting for the 24h token to expire).
 
 ## 4) Core Endpoints
 
@@ -84,7 +84,16 @@ Role changes only via:
 npm test
 ```
 
-Current unit tests cover RBAC and role-escalation protection.
+Unit tests (Vitest, Prisma mocked) cover:
+- RBAC helpers and `requireAuth` (role always taken from the DB, not the token)
+- Role-escalation protection
+- Inventory and event services (CRUD, ownership checks, RSVP)
+- Zod request validation schemas
+
+```bash
+npm run lint
+npx tsc --noEmit
+```
 
 ## 7) Deployment
 
@@ -94,13 +103,13 @@ Current unit tests cover RBAC and role-escalation protection.
 
 ## 8) Demo Accounts For Evaluation
 
-No hardcoded credentials are committed in this repository.
+The demo accounts below are for evaluation only. Create them with the seed script (safe to re-run; it upserts):
 
-Use this quick flow to prepare evaluator accounts:
+```bash
+npm run prisma:seed
+```
 
-1. Register accounts from `/register`.
-2. Promote one account to `ADMIN` in SQL.
-3. Optionally set one account to `VIEWER` in SQL.
+Or manually: register the accounts from `/register`, then set roles in SQL:
 
 ```sql
 UPDATE "User" SET role = 'ADMIN' WHERE email = 'admin.demo@example.com';
